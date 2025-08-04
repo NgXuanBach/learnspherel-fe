@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="google-translate-customization" content="9f841e7780177523-3214ceb76f765f38-gc38c6fe6f9d06436-c">
+    </meta>
+    <title>LearnSpherel: Khóa Học Lập Trình Trực Tuyến</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="khóa học lập trình, HTML cho người mới bắt đầu, LearnSpherel, học lập trình miễn phí"
+        name="keywords">
+    <meta
+        content="Khám phá khóa học HTML cho người mới bắt đầu trên LearnSpherel - hoàn toàn miễn phí, phù hợp cho người mới, với chứng chỉ sau khi hoàn thành."
+        name="description">
+
+    <!-- Favicon -->
+    <link href="img/learnspherel_logo.png" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        .tabs ul li {
+            list-style-type: none;
+        }
+
+        .tabs ul li a {
+            font-size: 25px;
+            color: #4e4e4e !important;
+            font-weight: 500;
+        }
+
+        .tabs ul li a.active {
+            color: #1D4ED8 !important;
+        }
+
+        .tabs ul li a:hover {
+            color: #1D4ED8 !important;
+        }
+
+        #more {
+            display: none;
+        }
+
+        button {
+            border: none;
+            color: #1D4ED8;
+        }
+
+        #demo-learn-button {
+            background-color: #eef4ff;
+            color: #1D4ED8;
+            font-weight: 600;
+            border: 1px solid #c3dafe;
+        }
+
+        #course-review-list-wrapper {
+            max-height: 230px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border-radius: 12px;
+            background: #f9fbff;
+            border: 1px solid #e3e6ed;
+            margin-bottom: 12px;
+        }
+
+        #course-review-list::-webkit-scrollbar {
+            width: 7px;
+            background: #f2f4f8;
+            border-radius: 10px;
+        }
+
+        #course-review-list::-webkit-scrollbar-thumb {
+            background: #d3e2ff;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Đang tải...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Khóa học</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="index.html">Trang chủ</a></li>
+                            <li class="breadcrumb-item"><a class="text-white" href="courses.html">Khóa học</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page" id="course-title-nav">Khóa
+                                học HTML cho người mới bắt đầu</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+
+    <!-- Course Detail Start -->
+    <div class="container-xxl py-2">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-9 wow fadeInUp">
+                    <div class="container">
+                        <div class="row g-5 justify-content-center">
+                            <div class="col-lg-12 wow fadeInUp" data-wow-delay="0.3s">
+                                <h2 id="course-title">Khóa học HTML cho người mới bắt đầu</h2>
+                                <!-- <p id="course-description">Bắt đầu từ những điều cơ bản với HTML — nền tảng quan trọng
+                                    để xây dựng và chỉnh sửa các trang web.</p> -->
+                                <div class="d-flex">
+                                    <small><i class="fa fa-star text-warning"></i> <span
+                                            id="course-rating">4.6</span></small>
+                                    <small style="margin-left: 15px;"><i class="fa fa-user-graduate"></i> <span
+                                            id="course-participants">5.8 triệu học viên</span></small>
+                                    <small style="margin-left: 15px;"><i class="fa fa-user"></i><span
+                                            id="course-level">Người mới bắt đầu</span></small>
+                                    <small style="margin-left: 15px;"><i class="fa fa-clock me-2"></i> <span
+                                            id="course-duration">2.0</span> giờ</small>
+                                </div>
+                                <div id="instructor-image" class="image-div text-left mt-3">
+                                    <img class="img-giangvien" src="" alt=""
+                                        style="height: 40px; width: 40px; border-radius: 50%;">
+                                    <span style="margin-left: 10px;"><b>Tên giảng viên</b> - <span
+                                            id="instructor-name">Zoe Bachman</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="container-fluid wow fadeInUp mt-5 tabs">
+                        <!-- Tab panes -->
+                        <div class="tab-content mt-4">
+                            <div class="tab-pane container active" id="Overview">
+                                <h2>Về khóa học này</h2>
+                                <p id="course-full-description">Điều thú vị: tất cả các trang web đều sử dụng HTML — bao
+                                    gồm cả trang này. HTML là một phần nền tảng trong bộ công cụ của mọi lập trình viên
+                                    web. HTML cung cấp nội dung và cấu trúc cho các trang web, bằng cách sử dụng các
+                                    phần tử và thẻ, bạn có thể thêm văn bản, hình ảnh, video, biểu mẫu, và nhiều hơn
+                                    nữa. Học những kiến thức cơ bản về HTML là bước đầu tiên quan trọng trong hành trình
+                                    phát triển web của bạn và là kỹ năng thiết yếu cho cả lập trình viên front-end và
+                                    back-end.</p>
+
+                                <!-- <h2 class="mt-4">Kỹ năng bạn sẽ đạt được</h2>
+                                <div id="course-skills">
+                                    <span class="badge rounded-pill text-white bg-primary px-4 py-2 m-2"
+                                        style="font-size: 15px; font-weight: normal;">Cấu trúc trang web với HTML</span>
+                                    <span class="badge rounded-pill text-white bg-primary px-4 py-2 m-2"
+                                        style="font-size: 15px; font-weight: normal;">Trình bày dữ liệu với bảng</span>
+                                    <span class="badge rounded-pill text-white bg-primary px-4 py-2 m-2"
+                                        style="font-size: 15px; font-weight: normal;">Viết mã HTML sạch hơn</span>
+                                </div> -->
+                            </div>
+                            <!-- Đánh giá khóa học -->
+                            <div class="container mt-4" id="course-review-section">
+                                <h2 class="mb-3" style="font-size: 1.45rem;">
+                                    <i class="fa fa-star text-warning"></i> Đánh giá từ học viên
+                                </h2>
+                                <div id="course-review-list-wrapper" class="mt-2">
+                                    <div id="course-review-list" class="p-2">
+                                        <div class="text-muted">Đang tải đánh giá...</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="container" id="course-modules">
+                                <!-- Nội dung chương trình học sẽ được load động từ JS -->
+                                <h2 class="mt-4">Chương trình học</h2>
+                                <div class="accordion accordion-flush" id="accordionFlushExample">
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button"
+                                                data-bs-toggle="collapse" data-bs-target="#flush-collapseOne"
+                                                aria-expanded="false" aria-controls="flush-collapseOne">
+                                                Các phần tử và cấu trúc
+                                            </button>
+                                        </h2>
+                                        <div id="flush-collapseOne" class="accordion-collapse collapse"
+                                            data-bs-parent="#accordionFlushExample">
+                                            <div class="accordion-body">
+                                                <ul>
+                                                    <li><i class="fa fa-video text-danger"></i> Giới thiệu về HTML</li>
+                                                    <li><i class="fa fa-video text-danger"></i> Tiêu chuẩn tài liệu HTML
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button"
+                                                data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo"
+                                                aria-expanded="false" aria-controls="flush-collapseTwo">
+                                                Bảng
+                                            </button>
+                                        </h2>
+                                        <div id="flush-collapseTwo" class="accordion-collapse collapse"
+                                            data-bs-parent="#accordionFlushExample">
+                                            <div class="accordion-body">
+                                                <ul>
+                                                    <li><i class="fa fa-video text-danger"></i> Bảng HTML</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button"
+                                                data-bs-toggle="collapse" data-bs-target="#flush-collapseThree"
+                                                aria-expanded="false" aria-controls="flush-collapseThree">
+                                                Biểu mẫu
+                                            </button>
+                                        </h2>
+                                        <div id="flush-collapseThree" class="accordion-collapse collapse"
+                                            data-bs-parent="#accordionFlushExample">
+                                            <div class="accordion-body">
+                                                <ul>
+                                                    <li><i class="fa fa-video text-danger"></i> Biểu mẫu HTML</li>
+                                                    <li><i class="fa fa-video text-danger"></i> Xác thực biểu mẫu</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button"
+                                                data-bs-toggle="collapse" data-bs-target="#flush-collapseFour"
+                                                aria-expanded="false" aria-controls="flush-collapseFour">
+                                                HTML ngữ nghĩa
+                                            </button>
+                                        </h2>
+                                        <div id="flush-collapseFour" class="accordion-collapse collapse"
+                                            data-bs-parent="#accordionFlushExample">
+                                            <div class="accordion-body">
+                                                <ul>
+                                                    <li><i class="fa fa-video text-danger"></i> HTML ngữ nghĩa</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="container" id="Instructor">
+                                <h2 class="mt-4">Về giảng viên</h2>
+                                <div class="image-div text-left mt-4">
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-6">
+                                            <img class="img-giangvien" src="" alt=""
+                                                style="height: 150px; width: 150px; border-radius: 50%;">
+                                        </div>
+                                        <div class="col-lg-9 col-md-6 mt-2">
+                                            <h5 id="instructor-name-detail">Zoe Bachman</h5>
+                                            <p id="instructor-bio">Giám đốc chương trình học tại LearnSpherel và chuyên
+                                                gia công nghệ sáng tạo.</p>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <p id="instructor-rating"><i class="fa fa-star"></i> Xếp hạng giảng
+                                                        viên: 4.87</p>
+                                                </div>
+                                                <div class="col-6">
+                                                    <p id="instructor-reviews"><i class="fa fa-check"></i> 1.533 đánh
+                                                        giá</p>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <p id="instructor-students"><i class="fa fa-user"></i> 20 học viên
+                                                    </p>
+                                                </div>
+                                                <div class="col-6">
+                                                    <p id="instructor-courses"><i class="fa fa-video"></i> 29 khóa học
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="des mt-4 mb-5" id="instructor-bio-detail">
+                                        Giám đốc chương trình học tại LearnSpherel và chuyên gia công nghệ sáng tạo. Cô
+                                        đã thiết kế nhiều khóa học trên Codecademy, bao gồm Học HTML, Học C#, Học Alexa,
+                                        và khóa Học Cách Lập Trình thân thiện cho người mới bắt đầu.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar thông tin khoá học -->
+                <div class="col-lg-3 col-md-6 shadow wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="image text-center" id="course-image-container-sidebar">
+                        <img class="img-fluid mt-2" src="" alt="" height="200px" width="500px" style="height: 200px;">
+                    </div>
+                    <h4 class="mt-2 p-2" id="course-price-status">Miễn phí</h4>
+                    <h4 class="mt-2 p-2" id="course-price">0 VNĐ <small><del>499.000 VNĐ</del></small></h4>
+                    <div class="buttons text-center">
+                        <a href="#" class="btn btn-outline-primary w-100 mb-2" id="demo-learn-button">
+                            <i class="fa fa-play-circle"></i> HỌC THỬ TRƯỚC KHI ĐĂNG KÝ
+                        </a>
+                        <a href="#" class="text-decoration-none text-white btn btn-primary p-3 w-100 mb-2"
+                            id="add-to-cart">
+                            ĐĂNG KÝ NGAY
+                        </a>
+                    </div>
+
+                    <div class="list mt-2">
+                        <div class="list1 d-flex justify-content-between pt-2 border-bottom">
+                            <p><i class="fa fa-clock"></i> Thời lượng</p>
+                            <p id="course-duration-detail">2.0 giờ</p>
+                        </div>
+                        <div class="list2 d-flex justify-content-between pt-2 border-bottom">
+                            <p><i class="fa fa-book"></i> Bài giảng</p>
+                            <p id="course-lectures">4</p>
+                        </div>
+                        <div class="list3 d-flex justify-content-between pt-2 border-bottom">
+                            <p><i class="fa fa-bolt"></i> Số người tham gia</p>
+                            <p id="course-participants-detail">240 học viên</p>
+                        </div>
+                        <div class="list4 d-flex justify-content-between pt-2 border-bottom">
+                            <p><i class="fa fa-globe"></i> Ngôn ngữ</p>
+                            <p id="course-language">Tiếng Anh</p>
+                        </div>
+                        <div class="list5 d-flex justify-content-between pt-2 border-bottom">
+                            <p><i class="fa fa-list"></i> Trình độ</p>
+                            <p id="course-level-detail">Người mới bắt đầu</p>
+                        </div>
+                        <div class="list6 d-flex justify-content-between pt-2 border-bottom">
+                            <p><i class="fa fa-list"></i> Thời hạn</p>
+                            <p id="course-access">Trọn đời</p>
+                        </div>
+                        <div class="list7 d-flex justify-content-between pt-2 border-bottom">
+                            <p><i class="fa fa-certificate"></i> Chứng chỉ</p>
+                            <p id="course-certificate">Có</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- End sidebar -->
+            </div>
+        </div>
+    </div>
+    <!-- Course Detail End -->
+    <!-- Modal kiểm tra đầu vào -->
+    <div class="modal fade" id="inputTestModal" tabindex="-1" aria-labelledby="inputTestModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Trắc nghiệm đầu vào</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Câu hỏi: HTML là viết tắt của cụm từ nào?</p>
+                    <div>
+                        <input type="radio" name="quiz" value="wrong1"> Hyper Text Markdown Language<br>
+                        <input type="radio" name="quiz" value="correct"> Hyper Text Markup Language<br>
+                        <input type="radio" name="quiz" value="wrong2"> Home Tool Management Language<br>
+                    </div>
+                    <div id="quiz-result" class="mt-2"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="submit-quiz">Nộp bài</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="footer-placeholder"></div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+        <script src="js/load-navbar-footer.js"></script><script src="/js/load_learnspherel_ai_box.js"></script>
+
+    <script type="module" src="js/single-fetch.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#input-test-button').click(function () {
+                var myModal = new bootstrap.Modal(document.getElementById('inputTestModal'));
+                myModal.show();
+            });
+
+            $('#submit-quiz').click(function () {
+                const answer = $('input[name="quiz"]:checked').val();
+                if (answer === 'correct') {
+                    $('#quiz-result').html('<span class="text-success">✅ Chính xác! Bạn có thể thêm vào giỏ hàng.</span>');
+                    $('#add-to-cart').removeClass('disabled');
+                    setTimeout(() => {
+                        $('#inputTestModal').modal('hide');
+                    }, 1000);
+                } else if (answer) {
+                    $('#quiz-result').html('<span class="text-danger">❌ Sai rồi! Hãy học thêm chút nữa nhé.</span>');
+                } else {
+                    $('#quiz-result').html('<span class="text-warning">⚠️ Hãy chọn một đáp án.</span>');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

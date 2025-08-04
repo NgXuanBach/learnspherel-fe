@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <title>Đơn hàng của tôi - LearnSpherel</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="img/learnspherel_logo.png" rel="icon">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Đang tải...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-dark px-0">
+        <div class="row gx-0">
+            <div class="col-lg-12">
+                <div class="page-header text-center text-md-center p-5">
+                    <div class="page-header-inner mx-auto mb-5">
+                        <h1 class="text-white text-uppercase mb-3">Lịch sử đăng ký</h1>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-center text-uppercase">
+                                <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Lịch sử</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+
+    <!-- Orders Start -->
+    <div class="container-fluid pt-5">
+        <div class="container">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>Ảnh</th>
+                            <th>Khóa học</th>
+                            <th>Giá</th>
+                            <th>Ngày thanh toán</th>
+                            <th>Phương thức</th>
+                            <th>Mã giao dịch</th>
+                            <th>Trạng thái</th>
+                            <th>Thanh toán lại</th> 
+                        </tr>
+                    </thead>
+
+                    <tbody id="order-list">
+                        <!-- Đơn hàng sẽ được load bằng JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- Orders End -->
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="js/authCheck.js"></script>
+    <script src="js/main.js"></script>
+        <script src="js/load-navbar-footer.js"></script><script src="/js/load_learnspherel_ai_box.js"></script>
+
+    <script type="module" src="js/orders-fetch.js"></script>
+</body>
+
+</html>

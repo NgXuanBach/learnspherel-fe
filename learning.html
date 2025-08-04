@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <title>Học tập - LearnSpherel</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/learnspherel_logo.png" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        #btnFinalQuiz {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+
+        #btnFinalQuiz:hover {
+            background-color: #a4b1cd;
+            color: white;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .lesson-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .lesson-item {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .lesson-item:hover {
+            background: var(--light);
+        }
+
+        body.dark-mode .lesson-item:hover {
+            background: var(--dark);
+        }
+
+        .lesson-item.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .lesson-item.active .status-icon {
+            color: #fff;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        body.dark-mode .empty-state {
+            background: var(--dark);
+            color: #D1D5DB;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Đang tải...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-dark px-0">
+        <div class="row gx-0">
+            <div class="col-lg-12">
+                <div class="page-header text-center text-md-center p-5">
+                    <div class="page-header-inner mx-auto mb-5">
+                        <h1 class="text-white text-uppercase mb-3">Học tập</h1>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-center text-uppercase">
+                                <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+                                <li class="breadcrumb-item"><a href="my-courses.html">Khóa học của tôi</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Học tập</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+
+    <!-- Learning Start -->
+    <div class="container-fluid pt-5">
+        <div class="container">
+            <h2 class="section-title mb-4 wow fadeIn" data-wow-delay="0.1s">Khóa học HTML cho người mới bắt đầu</h2>
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body p-0">
+                            <div class="video-container">
+                                <video id="main-video" controls>
+                                    <source id="video-source" src="" type="video/mp4">
+                                    Trình duyệt của bạn không hỗ trợ thẻ video.
+                                </video>
+                            </div>
+                            <div class="p-3">
+                                <h5 id="video-title">Chọn một bài giảng để bắt đầu</h5>
+                                <p id="video-duration">0:00</p>
+                                <button class="btn btn-primary btn-sm mark-watched-btn d-none" data-id="">Đánh dấu đã
+                                    xem</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="mb-3">Danh sách bài giảng</h5>
+                            <div class="lesson-list" id="lesson-list">
+                                <!-- Lessons will be populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="empty-state d-none">
+                <i class="fas fa-book-open fa-3x text-primary mb-3"></i>
+                <h4>Chưa có bài giảng nào!</h4>
+                <p>Khám phá các khóa học lập trình tại LearnSpherel để bắt đầu học.</p>
+                <a href="courses.html" class="btn btn-primary">Xem khóa học</a>
+            </div>
+            <div id="quiz-button-container" class="mt-4"></div>
+            <div id="review-button-container" class="mt-3 text-center"></div>
+            <div id="teacher-review-button-container" class="mt-3 text-center"></div>
+
+        </div>
+
+    </div>
+    <!-- Learning End -->
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
+
+    <!-- Template Javascript -->
+    <!-- logic logout và  -->
+    <!-- <script src="js/authCheck.js"></script> -->
+
+    <script src="js/main.js"></script>
+        <script src="js/load-navbar-footer.js"></script><script src="/js/load_learnspherel_ai_box.js"></script>
+
+    <script type="module" src="js/learning.js"></script>
+
+</body>
+
+</html>

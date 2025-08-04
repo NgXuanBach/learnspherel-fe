@@ -1,0 +1,50 @@
+/* modern-buttons.css */
+
+/* === BUTTON STYLE OVERRIDE === */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn:focus,
+.btn:active {
+  box-shadow: 0 0 0 0.15rem rgba(0, 123, 255, 0.25);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4f8df7, #2b68e0);
+  border: none;
+  color: white;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #3ecf8e, #2fba79);
+  border: none;
+  color: white;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #f86a6a, #e25555);
+  border: none;
+  color: white;
+}
+
+.btn-outline-primary {
+  border-color: #4f8df7;
+  /* color: #4f8df7; */
+}
+
+.btn-outline-primary:hover {
+  background: #4f8df7;
+  color: white;
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+}

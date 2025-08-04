@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chứng chỉ hoàn thành - LearnSpherel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="img/learnspherel_logo.png" rel="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!-- FontAwesome for icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #e5ecff 0%, #fff 100%);
+            min-height: 100vh;
+            font-family: 'Inter', 'Nunito', sans-serif;
+            padding: 0;
+            margin: 0;
+        }
+
+        .certificate-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 28px auto 0 auto;
+            padding: 0 2vw;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #3f81fb;
+            color: #fff !important;
+            font-weight: 700;
+            font-size: 1.12rem;
+            border: none;
+            border-radius: 32px;
+            padding: 9px 24px 9px 18px;
+            box-shadow: 0 2px 8px 0 rgba(63, 129, 251, 0.13);
+            transition: background 0.18s;
+            text-decoration: none;
+        }
+
+        .back-btn:hover,
+        .back-btn:focus {
+            background: #2957b5;
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+        .back-btn i {
+            font-size: 1.2rem;
+        }
+
+        .print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            border-radius: 32px;
+            font-weight: 700;
+            font-size: 1.09rem;
+            padding: 9px 24px;
+            margin-left: 8px;
+            background: #fff;
+            color: #3f81fb;
+            box-shadow: 0 2px 8px 0 rgba(63, 129, 251, 0.13);
+            transition: background 0.16s, color 0.15s;
+            cursor: pointer;
+        }
+
+        .print-btn:hover,
+        .print-btn:focus {
+            background: #3f81fb;
+            color: #fff;
+        }
+
+        .print-btn i {
+            font-size: 1.1rem;
+        }
+
+        .certificate-container {
+            max-width: 900px;
+            margin: 18px auto 48px auto;
+            background: #fff;
+            border-radius: 28px;
+            box-shadow: 0 12px 36px 0 rgba(63, 129, 251, 0.16), 0 2px 0px #3f81fb2a;
+            border: 4px solid #3f81fb;
+            padding: 58px 56px 48px 56px;
+            position: relative;
+            overflow: hidden;
+            animation: fadein 0.8s;
+        }
+
+        @keyframes fadein {
+            from {
+                opacity: 0;
+                transform: scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .cert-logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .cert-logo img {
+            height: 70px;
+        }
+
+        .cert-logo h2 {
+            color: #3f81fb;
+            font-weight: 800;
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 1.2px;
+        }
+
+        .cert-title {
+            color: #222;
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .cert-line {
+            border: none;
+            border-top: 3px solid #3f81fb1c;
+            margin: 32px 0 36px 0;
+        }
+
+        .cert-content {
+            color: #343a40;
+            text-align: center;
+            font-size: 1.35rem;
+            margin-bottom: 36px;
+        }
+
+        .cert-info-table {
+            margin: 34px auto 38px auto;
+            font-size: 1.14rem;
+            color: #234;
+            width: 84%;
+        }
+
+        .cert-info-table td {
+            padding: 8px 12px;
+        }
+
+        .cert-name {
+            color: #3f81fb;
+            font-size: 2.05rem;
+            font-weight: 800;
+            margin: 0 0 4px 0;
+        }
+
+        .cert-course {
+            color: #111;
+            font-weight: 700;
+            font-size: 1.18rem;
+        }
+
+        .cert-date {
+            color: #888;
+            font-size: 1.06rem;
+            font-style: italic;
+        }
+
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 38px;
+        }
+
+        .cert-sign {
+            text-align: right;
+        }
+
+        .cert-sign .sign-text {
+            font-size: 1.11rem;
+            color: #888;
+        }
+
+        .cert-sign .sign-name {
+            color: #3f81fb;
+            font-weight: 800;
+            font-size: 1.18rem;
+        }
+
+        .cert-id {
+            font-size: 1.01rem;
+            color: #bbb;
+            margin-top: 13px;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 18px;
+            right: -62px;
+            background: linear-gradient(95deg, #3f81fb, #4e9efd);
+            color: #fff;
+            padding: 12px 80px 12px 36px;
+            font-weight: 800;
+            font-size: 1.18rem;
+            letter-spacing: 1.4px;
+            border-radius: 4px 40px 40px 4px;
+            box-shadow: 0 6px 28px 0 rgba(63, 129, 251, 0.14);
+            transform: rotate(12deg);
+        }
+
+        @media (max-width: 900px) {
+            .certificate-container {
+                padding: 4vw 3vw;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .certificate-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+            }
+
+            .certificate-container {
+                padding: 2vw 1.5vw;
+            }
+
+            .cert-title {
+                font-size: 1.3rem;
+            }
+
+            .cert-logo img {
+                height: 38px;
+            }
+
+            .ribbon {
+                font-size: 0.97rem;
+            }
+
+            .back-btn,
+            .print-btn {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media print {
+            body {
+                background: none;
+            }
+
+            .certificate-actions,
+            .print-btn,
+            .back-btn {
+                display: none !important;
+            }
+
+            .certificate-container {
+                box-shadow: none;
+                margin: 0 !important;
+                border: 3px solid #3f81fb;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="certificate-actions">
+        <a href="my-courses.html" class="back-btn">
+            <i class="fa fa-arrow-left"></i> Quay lại Khoá học của tôi
+        </a>
+        <button class="print-btn" onclick="window.print()">
+            <i class="fa fa-print"></i> In chứng chỉ
+        </button>
+    </div>
+    <div class="certificate-container" id="certificate">
+        <div class="cert-logo">
+            <img src="img/learnspherel_logo.png" alt="LearnSpherel">
+            <h2>LearnSpherel</h2>
+        </div>
+        <div class="ribbon">CHỨNG CHỈ</div>
+        <div class="cert-title">Chứng nhận hoàn thành khoá học</div>
+        <hr class="cert-line">
+        <div class="cert-content">
+            <div>
+                Đây xác nhận rằng:
+            </div>
+            <div class="cert-name" id="studentName">
+                Nguyễn Văn An
+            </div>
+            <div>đã hoàn thành thành công khoá học:</div>
+            <div class="cert-course" id="courseTitle">
+                Lập trình Java Cơ bản
+            </div>
+        </div>
+        <table class="cert-info-table">
+            <tr>
+                <td><strong>Giảng viên:</strong></td>
+                <td id="instructorName">Trần Thị Bình</td>
+            </tr>
+            <tr>
+                <td><strong>Ngày cấp:</strong></td>
+                <td id="certDate">18/07/2025</td>
+            </tr>
+            <tr>
+                <td><strong>Điểm cuối khoá:</strong></td>
+                <td id="finalScore">90/100</td>
+            </tr>
+        </table>
+        <div class="cert-footer">
+            <div>
+                <img src="img/learnspherel_logo.png" alt="Sign" height="42"><br>
+                <span style="font-size: 1.08rem; color: #666;">LearnSpherel Team</span>
+            </div>
+            <div class="cert-sign">
+                <div class="sign-text">Chữ ký điện tử</div>
+                <div class="sign-name">Admin/Instructor</div>
+                <div class="cert-id">Mã chứng chỉ: <span id="certId">LS202507180001</span></div>
+            </div>
+        </div>
+    </div>
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- File js riêng cho chức năng này -->
+    <script src="js/certificate-fetch.js"></script>
+</body>
+<script>
+    function getCourseIdFromUrl() {
+        const url = new URL(window.location.href);
+        return url.searchParams.get("id");
+    }
+</script>
+
+</html>

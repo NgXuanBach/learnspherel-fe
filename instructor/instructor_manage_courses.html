@@ -1,0 +1,303 @@
+<!-- instructor_manage_courses.html -->
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Quản lý khóa học - LearnSpherel</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="../img/learnspherel_logo.png" rel="icon" />
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">>
+    <!-- Libraries Stylesheet -->
+    <link href="../lib/animate/animate.min.css" rel="stylesheet">
+    <link href="../lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/modern-button.css" />
+
+    <style>
+        .sidebar {
+            background-color: var(--dark);
+            min-height: 100vh;
+            padding-top: 20px;
+            color: white;
+        }
+
+        .sidebar h5 {
+            color: var(--accent-light);
+        }
+
+        .sidebar a {
+            color: white;
+            padding: 10px 20px;
+            display: block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background-color: var(--accent);
+        }
+
+        .sidebar .active {
+            background-color: var(--primary);
+        }
+
+        /* Hiệu ứng khi kéo thả */
+        .sortable-ghost {
+            opacity: 0.6;
+            background: #f8f9fa;
+        }
+
+        .sortable-chosen {
+            border: 2px dashed #007bff;
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Đang tải...</span>
+        </div>
+    </div>
+    <!-- Navbar -->
+    <div id="navbar-placeholder"></div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div id="sidebar-placeholder"></div>
+
+            <!-- Main -->
+            <div class="col-md-10 py-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Quản lý khoá học của tôi</h2>
+                    <button class="btn btn-success" id="btnAddCourse">+ Thêm khoá học</button>
+                </div>
+                <!-- Bộ lọc và tìm kiếm -->
+                <div class="row g-3 align-items-end mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Trình độ</label>
+                        <select id="filterLevel" class="form-select">
+                            <option value="">Tất cả</option>
+                            <option value="Người mới bắt đầu">Người mới bắt đầu</option>
+                            <option value="Trung cấp">Trung cấp</option>
+                            <option value="Nâng cao">Nâng cao</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Loại khoá học</label>
+                        <select id="filterType" class="form-select">
+                            <option value="">Tất cả</option>
+                            <option value="free">Miễn phí</option>
+                            <option value="paid">Trả phí</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Tìm kiếm</label>
+                        <input type="text" id="searchInput" class="form-control" placeholder="Tìm theo tiêu đề..." />
+                    </div>
+                </div>
+
+                <!-- Danh sách khoá học -->
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle" id="courseList">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Ảnh</th>
+                                <th>Tên khoá học</th>
+                                <th>Trình độ</th>
+                                <th>Giá</th>
+                                <th>Thời hạn</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Khoá học sẽ được render bằng jQuery -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thêm/Sửa thông tin khoá học -->
+    <div class="modal fade" id="courseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <form id="courseForm" class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thông tin khoá học</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body px-4 py-3">
+                    <div class="row g-3">
+                        <!-- Thông tin cơ bản -->
+                        <div class="col-md-12">
+                            <div class="border rounded p-3 shadow-sm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tiêu đề</label>
+                                        <input type="text" class="form-control" name="title" required />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Trình độ</label>
+                                        <select class="form-select" name="level" required>
+                                            <option value="CO_BAN">Người mới bắt đầu</option>
+                                            <option value="TRUNG_CAP">Trung cấp</option>
+                                            <option value="NANG_CAO">Nâng cao</option>
+                                        </select>
+
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label">Mô tả</label>
+                                        <textarea class="form-control" name="description" rows="3" required></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Giá, ngôn ngữ, thời hạn, media -->
+                        <div class="col-md-12">
+                            <div class="border rounded p-3 shadow-sm mt-3">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Giá (VNĐ)</label>
+                                        <input type="number" class="form-control" name="price" min="0" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Ngôn ngữ</label>
+                                        <input type="text" class="form-control" name="language" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Thời hạn</label>
+                                        <select class="form-select" name="duration" required>
+                                            <option value="TRON_DOI">Trọn đời</option>
+                                            <option value="ONE_NAM">1 năm</option>
+                                            <option value="SIX_THANG">6 tháng</option>
+                                            <option value="THREE_THANG">3 tháng</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Ảnh đại diện</label>
+                                        <input type="file" class="form-control" name="thumbnail" accept="image/*" />
+                                        <img id="preview-image" class="img-thumbnail mt-2 d-none"
+                                            style="max-width: 100%; max-height: 120px;" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Video demo</label>
+                                        <input type="file" class="form-control" name="video" accept="video/*" />
+                                        <video id="preview-video" class="d-none w-100 rounded mt-2" controls
+                                            style="max-height: 120px;">
+                                            <source src="" type="video/mp4" />
+                                        </video>
+                                        <span id="video-filename" class="small text-muted"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Có chứng chỉ?</label>
+                                        <select class="form-select" name="certificate">
+                                            <option value="yes">Có</option>
+                                            <option value="no">Không</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Huỷ</button>
+                    <button class="btn btn-primary" type="button" id="saveCourseBtn">Lưu khoá học</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Modal Sửa chương & bài học -->
+    <div class="modal fade" id="lessonsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <form id="lessonsForm" class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Quản lý chương & bài học</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body px-4 py-3">
+                    <div id="chaptersContainer"></div>
+                    <button type="button" id="addChapterBtn" class="btn btn-outline-primary mt-2">
+                        + Thêm chương
+                    </button>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Huỷ</button>
+                    <!-- <button class="btn btn-primary" type="button" id="saveLessonsBtn">Lưu chương/bài học</button> -->
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="lessonsModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <form class="modal-content" id="lessonsForm">
+                <div class="modal-header">
+                    <h5 class="modal-title">Quản lý bài học của chương</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="lessonListArea">
+                    <!-- List bài học sẽ được render bằng JS -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-primary" id="saveLessonsBtn">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+
+
+    <!-- Các thư viện khác -->
+    <script src="../lib/wow/wow.min.js"></script>
+    <script src="../lib/easing/easing.min.js"></script>
+    <script src="../lib/waypoints/waypoints.min.js"></script>
+    <script src="../lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="../js/main.js"></script>
+
+    <!-- Của bạn -->
+        <script src="js/load-navbar-footer.js"></script><script src="/js/load_learnspherel_ai_box.js"></script>
+
+    <script src="js/load-sidebar.js"></script>
+
+    <!-- Cuối cùng, script logic của bạn -->
+    <!-- <script type="module" src="js/fetch_course.js"></script> -->
+    <script type="module" src="js/instructor_courses.js"></script>
+    <script type="module" src="js/edit_course.js"></script>
+    <script src="js/lesson_manager.js"></script>
+        <script src="../js/load_learnspherel_ai_box.js"></script>
+
+
+</body>
+
+</html>

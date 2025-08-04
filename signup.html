@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - LearnSpherel</title>
+    <link href="img/learnspherel_logo.png" rel="icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            background: linear-gradient(120deg, #f0f6ff 0%, #e5ecff 100%);
+            min-height: 100vh;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .auth-container {
+            max-width: 410px;
+            margin: 60px auto;
+            padding: 36px 32px 32px 32px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px 0 rgba(63, 129, 251, 0.09);
+            animation: fadein 0.6s;
+            position: relative;
+        }
+
+        @keyframes fadein {
+            0% {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .auth-logo {
+            width: 72px;
+            margin: 0 auto 12px auto;
+            display: block;
+        }
+
+        .auth-title {
+            color: #3f81fb;
+            font-weight: 800;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .auth-subtitle {
+            color: #888;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .form-control:focus {
+            border-color: #3f81fb;
+            box-shadow: 0 0 0 0.1rem #3f81fb38;
+        }
+
+        .btn-primary {
+            background-color: #3f81fb;
+            border: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 10px 0;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background-color: #265dcc;
+        }
+
+        .toggle-password {
+            cursor: pointer;
+            position: absolute;
+            right: 10px;
+            top: 38px;
+            z-index: 2;
+            font-size: 1.2rem;
+            color: #999;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 18px;
+            color: #777;
+        }
+
+        .auth-footer a {
+            color: #3f81fb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="auth-container shadow">
+            <img src="img/learnspherel_logo.png" alt="LearnSpherel" class="auth-logo">
+            <h2 class="text-center auth-title mb-1">Đăng ký</h2>
+            <div class="text-center auth-subtitle mb-4">Tạo tài khoản mới để bắt đầu học lập trình!</div>
+            <form id="signupForm" novalidate>
+                <div class="mb-3">
+                    <label for="displayName" class="form-label">Tên người dùng</label>
+                    <input type="text" class="form-control" id="displayName" name="tenNguoiDung" required
+                        autocomplete="name">
+                    <div class="invalid-feedback" id="signupDisplayNameError"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="username" class="form-label">Tên đăng nhập</label>
+                    <input type="text" class="form-control" id="username" name="tenDangNhap" required
+                        autocomplete="username">
+                    <div class="invalid-feedback" id="signupUsernameError"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="signupEmail" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="signupEmail" name="email" required
+                        autocomplete="email">
+                    <div class="invalid-feedback" id="signupEmailError"></div>
+                </div>
+                <div class="mb-3 position-relative">
+                    <label for="signupPassword" class="form-label">Mật khẩu</label>
+                    <input type="password" class="form-control" id="signupPassword" name="matKhau" required
+                        autocomplete="new-password">
+                    <i class="toggle-password bi bi-eye-slash" id="toggleSignupPassword"></i>
+                    <div class="invalid-feedback" id="signupPasswordError"></div>
+                </div>
+                <div class="mb-3 position-relative">
+                    <label for="confirmPassword" class="form-label">Nhập lại mật khẩu</label>
+                    <input type="password" class="form-control" id="confirmPassword" required
+                        autocomplete="new-password">
+                    <i class="toggle-password bi bi-eye-slash" id="toggleConfirmPassword"></i>
+                    <div class="invalid-feedback" id="signupConfirmPasswordError"></div>
+                </div>
+                <!-- Avatar field START -->
+                <div class="mb-3 text-center">
+                    <label class="form-label d-block" for="avatarInput">Ảnh đại diện</label>
+                    <div id="avatarPreviewWrapper" class="mb-2">
+                        <img id="avatarPreview" src="#" 
+                            alt="Avatar Preview"
+                            style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%; border: 1.5px solid #e5e5e5; display: none;">
+                    </div>
+                    <input type="file" class="form-control" id="avatarInput" accept="image/*" style="display: none;">
+                    <button type="button" class="btn btn-outline-primary btn-sm" id="chooseAvatarBtn">Chọn ảnh</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" id="removeAvatarBtn" style="display:none;">Xoá</button>
+                    <div class="invalid-feedback" id="signupAvatarError"></div>
+                </div>
+                <!-- Avatar field END -->
+                <button type="submit" class="btn btn-primary w-100 mt-2" id="signupBtn">
+                    <span id="signupBtnText">Đăng ký</span>
+                    <span class="spinner-border spinner-border-sm d-none" role="status" id="signupSpinner"></span>
+                </button>
+            </form>
+            <div class="auth-footer mt-3">
+                Đã có tài khoản? <a href="login.html">Đăng nhập</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/authAjax.js"></script>
+    <script>
+        // Giao diện ẩn/hiện mật khẩu
+        $(document).ready(function () {
+            $('#toggleSignupPassword').on('click', function () {
+                const input = $('#signupPassword');
+                const type = input.attr('type') === 'password' ? 'text' : 'password';
+                input.attr('type', type);
+                $(this).toggleClass('bi-eye bi-eye-slash');
+            });
+
+            $('#toggleConfirmPassword').on('click', function () {
+                const input = $('#confirmPassword');
+                const type = input.attr('type') === 'password' ? 'text' : 'password';
+                input.attr('type', type);
+                $(this).toggleClass('bi-eye bi-eye-slash');
+            });
+
+            // // Avatar: chọn, xem trước, xoá
+            // $("#chooseAvatarBtn").click(function () {
+            //     $("#avatarInput").click();
+            // });
+
+            // $("#avatarInput").change(function () {
+            //     const file = this.files[0];
+            //     if (file) {
+            //         const reader = new FileReader();
+            //         reader.onload = function (e) {
+            //             $("#avatarPreview").attr("src", e.target.result).show();
+            //             $("#removeAvatarBtn").show();
+            //         }
+            //         reader.readAsDataURL(file);
+            //     } else {
+            //         $("#avatarPreview").hide();
+            //         $("#removeAvatarBtn").hide();
+            //     }
+            // });
+
+            // $("#removeAvatarBtn").click(function () {
+            //     $("#avatarInput").val("");
+            //     $("#avatarPreview").hide();
+            //     $(this).hide();
+            // });
+
+            if (localStorage.getItem('token')) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <title>Bảng điều khiển - LearnSpherel</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="LearnSpherel" name="keywords">
+    <meta content="Nền tảng học lập trình trực tuyến" name="description">
+
+    <!-- Favicon -->
+    <link href="../img/learnspherel_logo.png" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="../lib/animate/animate.min.css" rel="stylesheet">
+    <link href="../lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="../css/style.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            background-color: var(--dark);
+            min-height: 100vh;
+            padding-top: 20px;
+            color: white;
+        }
+
+        .sidebar h5 {
+            color: var(--accent-light);
+        }
+
+        .sidebar a {
+            color: white;
+            padding: 10px 20px;
+            display: block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background-color: var(--accent);
+        }
+
+        .sidebar .active {
+            background-color: var(--primary);
+        }
+
+        .table th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .table td {
+            vertical-align: middle;
+            background-color: white;
+        }
+
+        .status-free {
+            color: var(--free-label);
+            font-weight: bold;
+        }
+
+        .status-paid {
+            color: var(--paid-label);
+            font-weight: bold;
+        }
+
+        .status-approved {
+            color: var(--free-label);
+        }
+
+        .status-pending {
+            color: var(--paid-label);
+        }
+
+        .status-rejected {
+            color: #DC3545;
+        }
+
+        .status-graded {
+            color: var(--free-label);
+        }
+
+        .status-not-graded {
+            color: var(--paid-label);
+        }
+
+        .status-not-submitted {
+            color: #DC3545;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Đang tải...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+
+    <!-- Main Content -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div id="sidebar-placeholder"></div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 py-5">
+                <!-- Dashboard Section -->
+                <div id="dashboard">
+                    <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                        <h1 class="mb-3">Bảng điều khiển</h1>
+                        <p>Tổng quan về hoạt động của hệ thống LearnSpherel.</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="service-item text-center pt-3">
+                                <div class="p-4">
+                                    <i class="fa fa-3x fa-book text-primary mb-4"></i>
+                                    <h5 class="mb-3">Tổng khóa học</h5>
+                                    <h3>45 khóa học</h3>
+                                    <p>Tổng số khóa học được quản lý.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="service-item text-center pt-3">
+                                <div class="p-4">
+                                    <i class="fa fa-3x fa-users text-primary mb-4"></i>
+                                    <h5 class="mb-3">Tổng học viên</h5>
+                                    <h3>1200 học viên</h3>
+                                    <p>Tổng số học viên được quản lý.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                            <div class="service-item text-center pt-3">
+                                <div class="p-4">
+                                    <i class="fa fa-3x fa-shopping-cart text-primary mb-4"></i>
+                                    <h5 class="mb-3">Tổng đơn hàng</h5>
+                                    <h3>150 đơn hàng</h3>
+                                    <p>Tổng số đơn hàng trong tháng.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
+                            <div class="service-item text-center pt-3">
+                                <div class="p-4">
+                                    <i class="fa fa-3x fa-star text-primary mb-4"></i>
+                                    <h5 class="mb-3">Khóa học nổi bật</h5>
+                                    <h3>5 khóa học</h3>
+                                    <p>Khóa học có nhiều học viên nhất.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Management Section -->
+                <div id="courses" class="mt-5">
+                    <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                        <h1 class="mb-3">Quản lý khóa học</h1>
+                        <p>Theo dõi và quản lý các khóa học trên hệ thống.</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="bg-light rounded">
+                                <h5 class="p-3 mb-0" style="background-color: var(--primary); color: white;">Tình trạng
+                                    khóa học</h5>
+                                <div class="p-4">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>ID khóa học</th>
+                                                <th>Tên khóa học</th>
+                                                <th>Giảng viên</th>
+                                                <th>Trạng thái</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>KH001</td>
+                                                <td>Khóa học HTML</td>
+                                                <td>Zoe Bachman</td>
+                                                <td class="status-approved">Đã phê duyệt</td>
+                                            </tr>
+                                            <tr>
+                                                <td>KH002</td>
+                                                <td>Lập trình Python</td>
+                                                <td>John Doe</td>
+                                                <td class="status-pending">Chờ xử lý</td>
+                                            </tr>
+                                            <tr>
+                                                <td>KH003</td>
+                                                <td>SQL cho Khoa học Dữ liệu</td>
+                                                <td>Jane Smith</td>
+                                                <td class="status-rejected">Đã từ chối</td>
+                                            </tr>
+                                            <tr>
+                                                <td>KH004</td>
+                                                <td>Javascript Cơ bản</td>
+                                                <td>Michael Brown</td>
+                                                <td class="status-approved">Đã phê duyệt</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="bg-light rounded">
+                                <h5 class="p-3 mb-0" style="background-color: var(--primary); color: white;">Khóa học
+                                    mới</h5>
+                                <div class="p-4">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Tên khóa học</th>
+                                                <th>Ngày tạo</th>
+                                                <th>Giá</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>KH005</td>
+                                                <td>ReactJS Cơ bản</td>
+                                                <td>01/06/2025</td>
+                                                <td class="status-paid">299.000 đ</td>
+                                            </tr>
+                                            <tr>
+                                                <td>KH006</td>
+                                                <td>NodeJS Nâng cao</td>
+                                                <td>02/06/2025</td>
+                                                <td class="status-paid">499.000 đ</td>
+                                            </tr>
+                                            <tr>
+                                                <td>KH007</td>
+                                                <td>Lập trình C++</td>
+                                                <td>03/06/2025</td>
+                                                <td class="status-free">0 đ</td>
+                                            </tr>
+                                            <tr>
+                                                <td>KH008</td>
+                                                <td>Thiết kế UI/UX</td>
+                                                <td>04/06/2025</td>
+                                                <td class="status-paid">199.000 đ</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Management Section -->
+                <!-- <div id="students" class="mt-5">
+                    <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                        <h1 class="mb-3">Quản lý học viên</h1>
+                        <p>Theo dõi tiến độ học tập và bài tập của học viên.</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="bg-light rounded">
+                                <h5 class="p-3 mb-0" style="background-color: var(--primary); color: white;">Tình trạng
+                                    học viên</h5>
+                                <div class="p-4">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>ID học viên</th>
+                                                <th>Tên học viên</th>
+                                                <th>Khóa học</th>
+                                                <th>Số buổi đã học</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>HV001</td>
+                                                <td>Nguyễn Văn A</td>
+                                                <td>Khóa học HTML</td>
+                                                <td>3/5 buổi</td>
+                                            </tr>
+                                            <tr>
+                                                <td>HV002</td>
+                                                <td>Trần Thị B</td>
+                                                <td>Lập trình Python</td>
+                                                <td>2/6 buổi</td>
+                                            </tr>
+                                            <tr>
+                                                <td>HV003</td>
+                                                <td>Lê Văn C</td>
+                                                <td>SQL cho Khoa học Dữ liệu</td>
+                                                <td>5/5 buổi</td>
+                                            </tr>
+                                            <tr>
+                                                <td>HV004</td>
+                                                <td>Phạm Thị D</td>
+                                                <td>Javascript Cơ bản</td>
+                                                <td>1/4 buổi</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="bg-light rounded">
+                                <h5 class="p-3 mb-0" style="background-color: var(--primary); color: white;">Bài tập đã
+                                    nộp</h5>
+                                <div class="p-4">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>ID học viên</th>
+                                                <th>Tên học viên</th>
+                                                <th>Bài tập</th>
+                                                <th>Trạng thái</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>HV001</td>
+                                                <td>Nguyễn Văn A</td>
+                                                <td>Bài tập HTML #1</td>
+                                                <td class="status-graded">Đã chấm (8/10)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>HV002</td>
+                                                <td>Trần Thị B</td>
+                                                <td>Bài tập Python #2</td>
+                                                <td class="status-not-graded">Chưa chấm</td>
+                                            </tr>
+                                            <tr>
+                                                <td>HV003</td>
+                                                <td>Lê Văn C</td>
+                                                <td>Bài tập SQL #3</td>
+                                                <td class="status-graded">Đã chấm (9/10)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>HV004</td>
+                                                <td>Phạm Thị D</td>
+                                                <td>Bài tập JS #1</td>
+                                                <td class="status-not-submitted">Chưa nộp</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- Revenue Report Section -->
+                <div id="revenue" class="mt-5">
+                    <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                        <h1 class="mb-3">Báo cáo doanh thu</h1>
+                        <p>Thống kê doanh thu theo tháng.</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="bg-light rounded">
+                                <h5 class="p-3 mb-0" style="background-color: var(--primary); color: white;">Thống kê
+                                    doanh thu 6 tháng</h5>
+                                <div class="p-4">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Tháng</th>
+                                                <th>Doanh thu</th>
+                                                <th>Số đơn hàng</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Tháng 1</td>
+                                                <td>50.000.000 đ</td>
+                                                <td>20</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tháng 2</td>
+                                                <td>45.000.000 đ</td>
+                                                <td>18</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tháng 3</td>
+                                                <td>60.000.000 đ</td>
+                                                <td>25</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tháng 4</td>
+                                                <td>55.000.000 đ</td>
+                                                <td>22</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tháng 5</td>
+                                                <td>70.000.000 đ</td>
+                                                <td>30</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tháng 6</td>
+                                                <td>65.000.000 đ</td>
+                                                <td>28</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                            <div class="bg-light rounded">
+                                <h5 class="p-3 mb-0" style="background-color: var(--primary); color: white;">Biểu đồ
+                                    doanh thu</h5>
+                                <div class="p-4">
+                                    <p>[Placeholder: Biểu đồ doanh thu 6 tháng]</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../lib/wow/wow.min.js"></script>
+    <script src="../lib/easing/easing.min.js"></script>
+    <script src="../lib/waypoints/waypoints.min.js"></script>
+    <script src="../lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="../js/main.js"></script>
+
+    <!-- Load Navbar and Footer -->
+        <script src="js/load-navbar-footer.js"></script><script src="/js/load_learnspherel_ai_box.js"></script>
+
+
+    <script src="js/load-sidebar.js"></script>
+    <script>
+        if (typeof Swal === 'undefined') {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/sweetalert2@11';
+            document.head.appendChild(script);
+        }</script>
+</body>
+
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <title>Quản lý học viên theo lớp - LearnSpherel</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="LearnSpherel" name="keywords">
+    <meta content="Nền tảng học lập trình trực tuyến" name="description">
+
+    <!-- Favicon -->
+    <link href="../img/learnspherel_logo.png" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="../lib/animate/animate.min.css" rel="stylesheet">
+    <link href="../lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="../css/style.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            background-color: var(--dark);
+            min-height: 100vh;
+            padding-top: 20px;
+            color: white;
+        }
+
+        .sidebar h5 {
+            color: var(--accent-light);
+        }
+
+        .sidebar a {
+            color: white;
+            padding: 10px 20px;
+            display: block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background-color: var(--accent);
+        }
+
+        .sidebar .active {
+            background-color: var(--primary);
+        }
+
+        .table th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .table td {
+            vertical-align: middle;
+            background-color: white;
+        }
+
+        .status-free {
+            color: var(--free-label);
+            font-weight: bold;
+        }
+
+        .status-paid {
+            color: var(--paid-label);
+            font-weight: bold;
+        }
+
+        .status-approved {
+            color: var(--free-label);
+        }
+
+        .status-pending {
+            color: var(--paid-label);
+        }
+
+        .status-rejected {
+            color: #DC3545;
+        }
+
+        .status-graded {
+            color: var(--free-label);
+        }
+
+        .status-not-graded {
+            color: var(--paid-label);
+        }
+
+        .status-not-submitted {
+            color: #DC3545;
+        }
+
+        .student-list {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .student-list.active {
+            display: table-row-group;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Đang tải...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Main Content -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div id="sidebar-placeholder"></div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 py-5">
+                <!-- Student Management Section -->
+                <div id="students">
+                    <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                        <h1 class="mb-3">Quản lý học viên theo lớp</h1>
+                        <p>Theo dõi học viên của từng lớp và tiến độ học tập.</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-12 wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="bg-light rounded">
+                                <h5 class="p-3 mb-0" style="background-color: var(--primary); color: white;">Danh sách lớp
+                                    học</h5>
+                                <div class="p-4">
+                                    <table class="table table-bordered" id="classTable">
+                                        <thead>
+                                            <tr>
+                                                <th>ID lớp</th>
+                                                <th>Tên khóa học</th>
+                                                <th>Giảng viên</th>
+                                                <th>Số học viên</th>
+                                                <th>Hành động</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="class-row">
+                                                <td>KH001</td>
+                                                <td>Khóa học HTML</td>
+                                                <td>Zoe Bachman</td>
+                                                <td>25</td>
+                                                <td><a href="#" class="btn btn-primary btn-sm toggle-students">Xem học viên</a></td>
+                                            </tr>
+                                            <tr class="student-list">
+                                                <td colspan="5">
+                                                    <table class="table table-bordered">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>ID học viên</th>
+                                                                <th>Tên học viên</th>
+                                                                <th>Số buổi đã học</th>
+                                                                <th>Trạng thái bài tập</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>HV001</td>
+                                                                <td>Nguyễn Văn A</td>
+                                                                <td>3/5 buổi</td>
+                                                                <td class="status-graded">Đã chấm (8/10)</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>HV002</td>
+                                                                <td>Trần Thị B</td>
+                                                                <td>2/6 buổi</td>
+                                                                <td class="status-not-graded">Chưa chấm</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>HV003</td>
+                                                                <td>Lê Văn C</td>
+                                                                <td>5/5 buổi</td>
+                                                                <td class="status-graded">Đã chấm (9/10)</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr class="class-row">
+                                                <td>KH002</td>
+                                                <td>Lập trình Python</td>
+                                                <td>John Doe</td>
+                                                <td>18</td>
+                                                <td><a href="#" class="btn btn-primary btn-sm toggle-students">Xem học viên</a></td>
+                                            </tr>
+                                            <tr class="student-list">
+                                                <td colspan="5">
+                                                    <table class="table table-bordered">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>ID học viên</th>
+                                                                <th>Tên học viên</th>
+                                                                <th>Số buổi đã học</th>
+                                                                <th>Trạng thái bài tập</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>HV004</td>
+                                                                <td>Phạm Thị D</td>
+                                                                <td>1/4 buổi</td>
+                                                                <td class="status-not-submitted">Chưa nộp</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>HV005</td>
+                                                                <td>Lê Thị E</td>
+                                                                <td>3/6 buổi</td>
+                                                                <td class="status-graded">Đã chấm (7/10)</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr class="class-row">
+                                                <td>KH003</td>
+                                                <td>SQL cho Khoa học Dữ liệu</td>
+                                                <td>Jane Smith</td>
+                                                <td>12</td>
+                                                <td><a href="#" class="btn btn-primary btn-sm toggle-students">Xem học viên</a></td>
+                                            </tr>
+                                            <tr class="student-list">
+                                                <td colspan="5">
+                                                    <table class="table table-bordered">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>ID học viên</th>
+                                                                <th>Tên học viên</th>
+                                                                <th>Số buổi đã học</th>
+                                                                <th>Trạng thái bài tập</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>HV006</td>
+                                                                <td>Trần Văn F</td>
+                                                                <td>4/5 buổi</td>
+                                                                <td class="status-graded">Đã chấm (9/10)</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>HV007</td>
+                                                                <td>Nguyễn Thị G</td>
+                                                                <td>2/5 buổi</td>
+                                                                <td class="status-not-graded">Chưa chấm</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../lib/wow/wow.min.js"></script>
+    <script src="../lib/easing/easing.min.js"></script>
+    <script src="../lib/waypoints/waypoints.min.js"></script>
+    <script src="../lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="../js/main.js"></script>
+
+    <!-- Load Navbar and Footer -->
+        <script src="js/load-navbar-footer.js"></script><script src="/js/load_learnspherel_ai_box.js"></script>
+
+    <script src="js/load-sidebar.js"></script>
+
+    <!-- Custom Script for Toggle Students -->
+    <script>
+        $(document).ready(function() {
+            // Load navbar and footer
+            // $("#navbar-placeholder").load("navbar.html", function() {
+            //     updateActiveNavLink();
+            // });
+            // $("#footer-placeholder").load("footer.html");
+
+            // // Function to update active nav link
+            // function updateActiveNavLink() {
+            //     var currentPath = window.location.pathname;
+            //     $('.navbar-nav a.nav-link').removeClass('active');
+            //     $('.navbar-nav a.nav-link').each(function() {
+            //         var linkPath = $(this).attr('href');
+            //         if (linkPath === currentPath) {
+            //             $(this).addClass('active');
+            //         }
+            //     });
+            // }
+
+            // Toggle student list when clicking "Xem học viên"
+            $('.toggle-students').on('click', function(e) {
+                e.preventDefault();
+                var $studentList = $(this).closest('tr').next('.student-list');
+                $studentList.toggleClass('active');
+                // Change button text
+                if ($studentList.hasClass('active')) {
+                    $(this).text('Ẩn học viên');
+                } else {
+                    $(this).text('Xem học viên');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

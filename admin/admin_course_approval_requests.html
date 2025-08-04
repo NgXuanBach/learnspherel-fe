@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <title>Duyệt yêu cầu duyệt khoá học - LearnSpherel Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../img/learnspherel_logo.png" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="../lib/animate/animate.min.css" rel="stylesheet">
+    <link href="../lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link href="../css/modern-button.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            background-color: var(--dark);
+            min-height: 100vh;
+            padding-top: 20px;
+            color: white;
+        }
+
+        .sidebar h5 {
+            color: var(--accent-light);
+        }
+
+        .sidebar a {
+            color: white;
+            padding: 10px 20px;
+            display: block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background-color: var(--accent);
+        }
+
+        .sidebar .active {
+            background-color: var(--primary);
+        }
+
+        .table th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .table td {
+            vertical-align: middle;
+            background-color: white;
+        }
+
+        .table .disabled-row {
+            background-color: #f2f2f2 !important;
+            color: #888;
+        }
+
+        .action-btn {
+            margin-right: 5px;
+        }
+
+        /* Hiệu ứng bảng & action button đẹp hơn */
+        .table thead th {
+            background: linear-gradient(90deg, #537fe7 0%, #1c92d2 100%) !important;
+            color: #fff !important;
+            font-weight: 700;
+            border-top-left-radius: .6rem;
+            border-top-right-radius: .6rem;
+            letter-spacing: .01em;
+        }
+
+        .table tbody tr {
+            transition: box-shadow 0.15s, transform 0.12s;
+        }
+
+        .table tbody tr:hover {
+            background-color: #eef5ff;
+            box-shadow: 0 2px 8px #1c92d220;
+            transform: scale(1.01);
+        }
+
+        .table .disabled-row {
+            background-color: #f7f7f7 !important;
+            color: #aaa;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* Nút hành động hiện đại */
+        .btn-approve {
+            background: linear-gradient(90deg, #1ad184 0%, #2be6c1 100%);
+            color: #fff;
+            font-weight: bold;
+            border-radius: 2rem;
+            box-shadow: 0 1.5px 6px #1ad18420;
+            border: none;
+            transition: background .18s, color .15s;
+        }
+
+        .btn-approve:hover {
+            background: linear-gradient(90deg, #13be72 0%, #16b9a6 100%);
+            color: #fff;
+        }
+
+        .btn-reject {
+            background: linear-gradient(90deg, #ff8177 0%, #ff867a 100%);
+            color: #fff;
+            font-weight: bold;
+            border-radius: 2rem;
+            box-shadow: 0 1.5px 6px #ff817720;
+            border: none;
+            transition: background .18s, color .15s;
+        }
+
+        .btn-reject:hover {
+            background: linear-gradient(90deg, #ed213a 0%, #93291e 100%);
+            color: #fff;
+        }
+
+        /* Badge trạng thái đẹp hơn */
+        .badge {
+            font-size: 1em;
+            padding: .5em 1.2em;
+            border-radius: 1.5em;
+            letter-spacing: 0.02em;
+        }
+
+        .bg-warning.text-dark {
+            background: linear-gradient(90deg, #ffe259 0, #ffa751 100%);
+            color: #5f4700 !important;
+        }
+
+        .bg-success {
+            background: linear-gradient(90deg, #43e97b 0, #38f9d7 100%) !important;
+        }
+
+        .bg-danger {
+            background: linear-gradient(90deg, #ff512f 0, #dd2476 100%) !important;
+        }
+
+        .table th,
+        .table td {
+            vertical-align: middle !important;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #90a4ae;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #ececec;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+<div id="spinner"
+    class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+        <span class="sr-only">Đang tải...</span>
+    </div>
+</div>
+<!-- Spinner End -->
+
+<!-- Navbar Placeholder -->
+<div id="navbar-placeholder"></div>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar Placeholder -->
+        <div id="sidebar-placeholder"></div>
+        <!-- Main Content -->
+        <div class="col-md-10 py-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Duyệt yêu cầu duyệt khoá học</h2>
+                <div class="badge bg-primary" id="count-approval-requests" style="font-size:1.15rem"></div>
+            </div>
+
+            <div class="bg-light rounded">
+                <h5 class="p-3 mb-0" style="background-color: var(--primary); color: white;">Danh sách khoá học chờ duyệt</h5>
+                <div class="p-4">
+                    <table class="table table-bordered align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên khoá học</th>
+                                <th>Giảng viên</th>
+                                <th>Ngày tạo</th>
+                                <th>Trạng thái</th>
+                                <th>Lý do từ chối</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="approval-requests-table-body">
+                            <!-- Nội dung bảng sẽ render bằng JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+</div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../lib/wow/wow.min.js"></script>
+    <script src="../lib/easing/easing.min.js"></script>
+    <script src="../lib/waypoints/waypoints.min.js"></script>
+    <script src="../lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/main.js"></script>
+    <!-- Thay đổi: script xử lý bảng duyệt yêu cầu duyệt khoá học -->
+    <script src="js/admin-script.js"></script>
+
+    <script src="js/admin_course_approval_manage.js"></script>
+    <!-- <script src="../js/load_learnspherel_ai_box.js"></script> -->
+</body>
+
+</html>
